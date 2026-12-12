@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #070708;
+  --wallpaper-a: rgba(255, 99, 99, 0.07);
+  --wallpaper-b: rgba(124, 92, 255, 0.08);
+  --window: rgba(18, 18, 20, 0.82);
+  --panel: rgba(24, 24, 26, 0.92);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.14);
+  --text: #ececef;
+  --muted: rgba(235, 235, 245, 0.48);
+  --faint: rgba(235, 235, 245, 0.28);
+  --accent: #ff6363;
+  --accent-soft: rgba(255, 99, 99, 0.12);
+  --check: #30d158;
+  --hover: rgba(255, 255, 255, 0.05);
+  --selected: rgba(255, 255, 255, 0.09);
+  --row: 32px;
+  --radius: 12px;
+}
+
+[data-theme="solid"] {
+  --window: #141416;
+  --panel: #1c1c1e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, "SF Pro Text", Inter, sans-serif;
+  font-size: 13px;
+  letter-spacing: -0.016em;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+.stash-shell {
+  display: flex;
+  min-height: 100%;
+  padding: 18px;
+  background:
+    radial-gradient(900px 420px at 12% -8%, var(--wallpaper-a), transparent 55%),
+    radial-gradient(800px 380px at 92% 0%, var(--wallpaper-b), transparent 50%),
+    radial-gradient(600px 500px at 50% 110%, rgba(255, 255, 255, 0.03), transparent 45%),
+    var(--bg);
+}
+
+.stash-window {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--hairline);
+  background: var(--window);
+  --stash-blur: blur(48px) saturate(160%);
+  -webkit-backdrop-filter: var(--stash-blur);
+  backdrop-filter: var(--stash-blur);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.35),
+    0 18px 60px rgba(0, 0, 0, 0.5);
+}
+
+.command-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.command-bar input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+.panel {
+  background: var(--panel);
+  --stash-blur: blur(36px) saturate(150%);
+  -webkit-backdrop-filter: var(--stash-blur);
+  backdrop-filter: var(--stash-blur);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.4);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .stash-window,
+  .panel {
+    backdrop-filter: var(--stash-blur);
+  }
+}
+
+.hairline {
+  border-color: var(--hairline);
+}
+
+.row-hover:hover {
+  background: var(--hover);
+}
+
+.row-selected {
+  background: var(--selected);
+}
+
+.kbd {
+  font-size: 10px;
+  line-height: 1;
+  color: var(--muted);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 3px 5px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.checkbox {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--faint);
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: transparent;
+}
+
+.checkbox[data-on="true"] {
+  border-color: var(--check);
+  background: var(--check);
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.chip {
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  padding: 3px 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.chip[data-on="true"] {
+  color: var(--text);
+  border-color: var(--accent-soft);
+  background: var(--accent-soft);
+}
+
+.seg {
+  display: flex;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 2px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.seg button {
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.seg button[data-on="true"] {
+  color: var(--text);
+  background: var(--selected);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.55;
+}
